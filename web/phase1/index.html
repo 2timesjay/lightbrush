@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lightbrush Phase 1</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">Lightbrush</div>
+        <div class="status" id="statusText">Status: idle</div>
+        <div class="stat" id="fpsText">FPS: --</div>
+        <div class="stat" id="exposureText">Exposure: --</div>
+      </header>
+
+      <main class="main">
+        <section class="preview panel">
+          <div class="panel-title">Camera Preview</div>
+          <div class="preview-body">
+            <video id="video" autoplay playsinline muted></video>
+            <canvas id="preview"></canvas>
+          </div>
+          <div class="preview-note" id="previewNote">
+            Overlay: grid/crosshair, pointer for future brush
+          </div>
+        </section>
+
+        <section class="controls panel">
+          <div class="panel-title">Controls</div>
+
+          <div class="control-group">
+            <label class="control-label" for="projectorBtn">Projector</label>
+            <button id="projectorBtn" class="btn">Open Projector</button>
+            <div class="control-help" id="projectorStatus">Status: closed</div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="patternSelect">Pattern</label>
+            <select id="patternSelect" class="select">
+              <option value="black">Black</option>
+              <option value="white">White</option>
+              <option value="checker">Checkerboard</option>
+              <option value="bar">Moving Bar</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="brightness">Brightness</label>
+            <input id="brightness" type="range" min="0" max="1" step="0.01" value="0.80">
+            <div class="control-help" id="brightnessValue">0.80</div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label">Quick Actions</label>
+            <div class="row">
+              <button id="flashBtn" class="btn">Flash</button>
+              <button id="snapshotBtn" class="btn">Snapshot</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label">Overlay</label>
+            <div class="row">
+              <label class="check"><input id="gridToggle" type="checkbox"> Grid</label>
+              <label class="check"><input id="crossToggle" type="checkbox"> Crosshair</label>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label">Metrics</label>
+            <div class="metric" id="meanText">Mean: --</div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label">Snapshot</label>
+            <img id="snapshot" alt="Snapshot preview">
+          </div>
+        </section>
+      </main>
+
+      <footer class="bottombar">
+        <div id="logText">Log: waiting for camera permission.</div>
+      </footer>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

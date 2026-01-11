@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lightbrush Control</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">Lightbrush Control</div>
+        <div class="link"><a href="/phase1/">Phase 1 UI</a></div>
+        <div class="status" id="serverStatus">Server: ready</div>
+      </header>
+
+      <main class="main">
+        <section class="panel controls">
+          <div class="panel-title">Phase 2 Setup</div>
+          <div class="note">
+            The projector window will open on your desktop. Move it to the projector
+            display, press <span class="kbd">F</span> to toggle fullscreen, then
+            press <span class="kbd">Space</span> in that window to start capture.
+          </div>
+
+          <div class="panel-title">Projector Window</div>
+          <div class="row">
+            <select id="projectorPattern" class="select">
+              <option value="gray">Gray</option>
+              <option value="white">White</option>
+              <option value="black">Black</option>
+              <option value="checker">Checker</option>
+              <option value="crosshair">Crosshair</option>
+            </select>
+            <label class="check">
+              <input id="projectorFullscreen" type="checkbox">
+              Fullscreen
+            </label>
+            <button id="projectorBtn" type="button">Create Projector Window</button>
+          </div>
+          <div class="note">
+            Opens a projector window using the dimensions above. Press Q to quit.
+          </div>
+
+          <form id="runForm" class="form">
+            <div class="field">
+              <label>Projector Width</label>
+              <input id="projectorWidth" type="number" value="1360" min="1">
+            </div>
+            <div class="field">
+              <label>Projector Height</label>
+              <input id="projectorHeight" type="number" value="765" min="1">
+            </div>
+            <div class="field">
+              <label>Camera Index</label>
+              <input id="cameraIndex" type="number" value="0" min="0">
+            </div>
+            <div class="field">
+              <label>Camera Width (optional)</label>
+              <input id="cameraWidth" type="number" value="1920" placeholder="leave blank">
+            </div>
+            <div class="field">
+              <label>Camera Height (optional)</label>
+              <input id="cameraHeight" type="number" value="1080" placeholder="leave blank">
+            </div>
+            <div class="field">
+              <label>Settle ms</label>
+              <input id="settleMs" type="number" value="200" min="0">
+            </div>
+            <div class="field">
+              <label>Frames per Pattern</label>
+              <input id="framesPerPattern" type="number" value="2" min="1">
+            </div>
+            <div class="field">
+              <label>Coarse Step (pixels)</label>
+              <input id="coarseStep" type="number" value="8" min="1">
+            </div>
+            <div class="field">
+              <label>Confidence Threshold</label>
+              <input id="confThreshold" type="number" step="0.01" value="0.08">
+            </div>
+            <div class="field">
+              <label>Contrast Threshold</label>
+              <input id="contrastThreshold" type="number" step="0.1" value="10.0">
+            </div>
+            <div class="field row">
+              <label class="check">
+                <input id="saveFrames" type="checkbox">
+                Save captured frames
+              </label>
+              <label class="check">
+                <input id="fullscreen" type="checkbox">
+                Start fullscreen
+              </label>
+            </div>
+            <div class="actions">
+              <button id="runBtn" type="submit">Run Capture</button>
+              <button id="refreshBtn" type="button">Refresh Runs</button>
+            </div>
+          </form>
+
+          <div class="panel-title">Job Status</div>
+          <div id="jobStatus" class="status">Idle</div>
+          <pre id="jobLog" class="log"></pre>
+        </section>
+
+        <section class="panel results">
+          <div class="panel-title">Latest Runs</div>
+          <div class="row">
+            <select id="runSelect" class="select"></select>
+            <button id="loadBtn" type="button">Load</button>
+          </div>
+          <div id="runMeta" class="meta"></div>
+
+          <div class="panel-title">Prewarp Preview</div>
+          <div class="row">
+            <select id="patternSelect" class="select">
+              <option value="rings">Rings</option>
+              <option value="checker">Checker</option>
+              <option value="crosshair">Crosshair</option>
+              <option value="spokes">Spokes</option>
+            </select>
+            <label class="check">
+              <input id="previewFullscreen" type="checkbox">
+              Fullscreen
+            </label>
+            <label class="check">
+              <input id="previewIgnoreMask" type="checkbox">
+              Ignore mask
+            </label>
+            <button id="previewBtn" type="button">Start Preview</button>
+          </div>
+          <div class="note">
+            Uses the selected run. In the projector window, press Q to quit.
+            Use the Phase 1 camera preview to verify symmetry.
+          </div>
+
+          <div class="viz-grid">
+            <figure>
+              <img id="vizOverlay" alt="UV overlay">
+              <figcaption>UV Overlay</figcaption>
+            </figure>
+            <figure>
+              <img id="vizHSV" alt="UV HSV">
+              <figcaption>UV HSV</figcaption>
+            </figure>
+            <figure>
+              <img id="vizConf" alt="Confidence">
+              <figcaption>Confidence</figcaption>
+            </figure>
+            <figure>
+              <img id="vizMask" alt="Valid mask">
+              <figcaption>Valid Mask</figcaption>
+            </figure>
+            <figure>
+              <img id="vizDynamic" alt="Dynamic range">
+              <figcaption>Dynamic Range</figcaption>
+            </figure>
+          </div>
+
+          <div class="panel-title">Camera View</div>
+          <div class="row">
+            <button id="cameraStartBtn" type="button">Start Camera</button>
+            <button id="cameraStopBtn" type="button">Stop Camera</button>
+            <div id="cameraStatus" class="status">Idle</div>
+            <input id="bitDebug" class="bit-debug" type="text" readonly value="Click the camera view to inspect Gray bits.">
+          </div>
+          <div class="camera-frame">
+            <video id="cameraView" autoplay playsinline muted></video>
+          </div>
+          <div class="note">
+            Browser camera preview. It will stop automatically when you run capture.
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

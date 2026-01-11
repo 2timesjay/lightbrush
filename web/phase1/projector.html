@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1">
+    <title>Lightbrush Projector</title>
+    <style>
+      html, body {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        background: #000;
+        overflow: hidden;
+      }
+      #hint {
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        padding: 8px 10px;
+        background: rgba(0, 0, 0, 0.6);
+        color: #f0f0f0;
+        font-family: "IBM Plex Mono", "Menlo", "Consolas", "Courier New", monospace;
+        font-size: 12px;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 6px;
+      }
+      #hint.hidden {
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.6s ease;
+      }
+      canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="projector"></canvas>
+    <div id="hint">Click to fullscreen</div>
+    <script src="projector.js"></script>
+  </body>
+</html>

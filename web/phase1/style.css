@@ -1,0 +1,187 @@
+:root {
+  --bg1: #f8f5ef;
+  --bg2: #e9eef1;
+  --panel: rgba(255, 255, 255, 0.9);
+  --ink: #101010;
+  --muted: #5a5a5a;
+  --line: #1f1f1f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "IBM Plex Mono", "Menlo", "Consolas", "Courier New", monospace;
+  color: var(--ink);
+  background: linear-gradient(160deg, var(--bg1), var(--bg2));
+}
+
+.app {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 12px;
+  padding: 16px;
+  min-height: 100vh;
+}
+
+.topbar,
+.bottombar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.brand {
+  font-size: 18px;
+  letter-spacing: 0.5px;
+}
+
+.status,
+.stat {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.main {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 16px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.panel-title {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+
+.preview {
+  min-height: 440px;
+}
+
+.preview-body {
+  position: relative;
+  flex: 1;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #0f0f0f;
+  overflow: hidden;
+}
+
+#video {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#preview {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.preview-note {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.controls .control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px dashed #c1c1c1;
+}
+
+.controls .control-group:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+.control-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+
+.control-help {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.btn {
+  background: #f3f3f3;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #e8e8e8;
+}
+
+.select,
+input[type="range"] {
+  width: 100%;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.check {
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.metric {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+#snapshot {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #111;
+  min-height: 80px;
+  object-fit: cover;
+}
+
+@media (max-width: 900px) {
+  .main {
+    grid-template-columns: 1fr;
+  }
+
+  .preview {
+    min-height: 320px;
+  }
+}
